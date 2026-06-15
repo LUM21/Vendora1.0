@@ -48,6 +48,7 @@ function AuthPage() {
     if (!existing) {
       toast.error("No admin account yet. Please sign up.");
       setMode("signup");
+      navigate({ to: "/auth", search: { mode: "signup" } });
       return;
     }
     if (existing.email !== form.email.toLowerCase() || existing.password !== form.password) {
@@ -131,7 +132,11 @@ function AuthPage() {
             {mode === "login" ? "Don't have an account?" : "Already have an account?"}{" "}
             <button
               type="button"
-              onClick={() => setMode(mode === "login" ? "signup" : "login")}
+              onClick={() => {
+                const newMode = mode === "login" ? "signup" : "login";
+                setMode(newMode);
+                navigate({ to: "/auth", search: { mode: newMode } });
+              }}
               className="font-medium text-primary hover:text-primary-glow underline-offset-4 hover:underline"
             >
               {mode === "login" ? "Sign up" : "Sign in"}
