@@ -106,11 +106,11 @@ export function useStore<T>(key: string, fallback: T) {
   }, [key]);
 
   const set = useCallback((v: T | ((p: T) => T)) => {
-    setValue((prev) => {
-      const next = typeof v === "function" ? (v as (p: T) => T)(prev) : v;
-      write(key, next);
-      return next;
-    });
+    const current = read<T>(key, fallback);
+    const next = typeof v === "function" ? (v as (p: T) => T)(current) : v;
+    write(key, next);
+    setValue(next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
   return [value, set] as const;
